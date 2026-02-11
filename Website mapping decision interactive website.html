@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision Tree Mapping System - Interactive Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            min-height: 500px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .tree-visual {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #667eea;
+        }
+
+        .tree-node {
+            margin-left: 20px;
+            padding: 10px;
+            border-left: 2px solid #764ba2;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .tree-node:hover {
+            background: #e8eaf6;
+            border-left-color: #667eea;
+            border-left-width: 4px;
+        }
+
+        .node-page { color: #2e7d32; font-weight: bold; }
+        .node-action { color: #1565c0; }
+        .node-outcome { color: #c62828; }
+
+        .animation-box {
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .animated-node {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin: 10px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            margin: 10px;
+            transition: all 0.3s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 400px;
+            padding: 20px;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            resize: vertical;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+
+        .upload-btn:hover {
+            background: #218838;
+            transform: translateY(-3px);
+        }
+
+        .status-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .status-message.show {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .example-box {
+            background: #e8eaf6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .flex-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌳 Decision Tree Mapping System</h1>
+            <p class="subtitle">Interactive Guide & Documentation for CreatorInvest Platform</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('overview')">📋 Overview</button>
+            <button class="tab-btn" onclick="showTab('notation')">🔢 Notation System</button>
+            <button class="tab-btn" onclick="showTab('priority')">⚡ Priority Rules</button>
+            <button class="tab-btn" onclick="showTab('example')">🎯 Live Example</button>
+            <button class="tab-btn" onclick="showTab('prompt')">📥 Master Prompt</button>
+            <button class="tab-btn" onclick="showTab('editor')">✏️ Tree Editor</button>
+        </div>
+
+        <!-- OVERVIEW TAB -->
+        <div id="overview" class="tab-content active">
+            <h2>What is the Decision Tree Mapping System?</h2>
+            <p>This system helps you map every page, button, user action, and system outcome in your web platform to ensure nothing is missed during development.</p>
+            
+            <h3>🎯 Purpose</h3>
+            <ul style="margin-left: 30px; line-height: 2;">
+                <li><strong>Complete Coverage:</strong> Every possible user path is documented</li>
+                <li><strong>Systematic Development:</strong> Build features in logical order</li>
+                <li><strong>Easy Debugging:</strong> Find any element instantly using ranking codes</li>
+                <li><strong>Team Communication:</strong> Clear reference system for developers</li>
+            </ul>
+
+            <h3>🏗️ Tree Structure</h3>
+            <div class="tree-visual">
+                <div class="tree-node">
+                    <span class="node-page">(1) Login Page</span> ← PAGE node
+                    <div class="tree-node">
+                        <span class="node-action">(1-1) Login Button</span> ← ACTION node (user clicks)
+                        <div class="tree-node">
+                            <span class="node-outcome">(1-1--1) Success → Home Page</span> ← OUTCOME node
+                        </div>
+                        <div class="tree-node">
+                            <span class="node-outcome">(1-1--2) Error → stays on page</span> ← OUTCOME node
+                        </div>
+                    </div>
+                    <div class="tree-node">
+                        <span class="node-action">(1-2) Sign Up Button</span> ← ACTION node
+                        <div class="tree-node">
+                            <span class="node-outcome">(1-2--1) Success → Home Page</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <strong>💡 Key Insight:</strong> This is a HYBRID tree combining page structure (static) with decision logic (conditional). Pages list available buttons, buttons trigger system outcomes.
+            </div>
+        </div>
+
+        <!-- NOTATION TAB -->
+        <div id="notation" class="tab-content">
+            <h2>Ranking Notation System</h2>
+
+            <div class="animation-box">
+                <h3>Watch How Ranking Works</h3>
+                <div id="notationAnimation">
+                    <div class="animated-node">(1) Page</div>
+                    <div>User clicks button 2 ↓</div>
+                    <div class="animated-node">(1-2) Button Click</div>
+                    <div>System returns outcome 3 ↓</div>
+                    <div class="animated-node">(1-2--3) Result Page</div>
+                </div>
+            </div>
+
+            <h3>Symbols Explained</h3>
+            <table>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Meaning</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>-</code> (single dash)</td>
+                    <td>User choice - clicking a button</td>
+                    <td><code>(1-3)</code> = clicked button 3 on page 1</td>
+                </tr>
+                <tr>
+                    <td><code>--</code> (double dash)</td>
+                    <td>System outcome - conditional result</td>
+                    <td><code>(1-3--2)</code> = system returned outcome 2</td>
+                </tr>
+                <tr>
+                    <td>Numbers</td>
+                    <td>Sequential ranking within level</td>
+                    <td><code>1, 2, 3, 4...</code></td>
+                </tr>
+            </table>
+
+            <h3>Complete Example</h3>
+            <div class="code-block">
+(1) = Login Page
+(1-3) = User clicked button 3 on Login Page (Sign Up)
+(1-3--2) = System returned outcome 2 (username taken error)
+(1-3--2-5) = User clicked button 5 on error page (Try Again)
+(1-3--2-5--1) = System outcome 1 (back to signup form)
+            </div>
+
+            <div class="example-box">
+                <strong>Real-World Path:</strong><br>
+                User is on Login Page → Clicks "Sign Up" → Enters existing username → Gets error → Clicks "Try Again" → Returns to form
+            </div>
+        </div>
+
+        <!-- PRIORITY TAB -->
+        <div id="priority" class="tab-content">
+            <h2>Priority Ordering Rules</h2>
+
+            <h3>Why Priority Matters</h3>
+            <p>Priority determines the order in which we traverse and map the tree. This ensures:</p>
+            <ul style="margin-left: 30px; line-height: 2;">
+                <li>✅ No nodes are skipped</li>
+                <li>✅ Systematic, breadth-first coverage</li>
+                <li>✅ Logical development order</li>
+            </ul>
+
+            <h3>Key Functions</h3>
+            <div class="code-block">
+card(x) = number of rank nodes in path x
+
+Example:
+  x = (1-3--2-5)
+  card(x) = 4
+  
+  x.1 = 1
+  x.2 = 3
+  x.3 = 2
+  x.4 = 5
+            </div>
+
+            <h3>Priority Comparison Rules</h3>
+            <div class="highlight">
+                <strong>Rule 1:</strong> If card(x) &lt; card(y) → x has higher priority<br>
+                <strong>Rule 2:</strong> If card(x) = card(y), compare x.1 vs y.1<br>
+                <strong>Rule 3:</strong> If x.1 = y.1, compare x.2 vs y.2<br>
+                <strong>Rule 4:</strong> Continue until difference found
+            </div>
+
+            <h3>Visual Example</h3>
+            <table>
+                <tr>
+                    <th>Priority</th>
+                    <th>Ranking</th>
+                    <th>card()</th>
+                    <th>Reason</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>(1)</td>
+                    <td>1</td>
+                    <td>Shortest path - root</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>(1-1)</td>
+                    <td>2</td>
+                    <td>card=2, first button</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>(1-2)</td>
+                    <td>2</td>
+                    <td>card=2, second button</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>(1-3)</td>
+                    <td>2</td>
+                    <td>card=2, third button</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>(1-1--1)</td>
+                    <td>3</td>
+                    <td>card=3, first outcome of first button</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>(1-1--2)</td>
+                    <td>3</td>
+                    <td>card=3, second outcome of first button</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>(1-2--1)</td>
+                    <td>3</td>
+                    <td>card=3, first outcome of second button</td>
+                </tr>
+            </table>
+
+            <div class="example-box">
+                <strong>Result:</strong> Breadth-first traversal - all buttons on a page before any outcomes, all outcomes at one level before going deeper.
+            </div>
+        </div>
+
+        <!-- EXAMPLE TAB -->
+        <div id="example" class="tab-content">
+            <h2>Complete Mini-Tree Example</h2>
+            <p>Here's a small but complete tree showing all concepts:</p>
+
+            <table>
+                <tr>
+                    <th>Priority</th>
+                    <th>Ranking</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Leads To</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>(1)</td>
+                    <td>PAGE</td>
+                    <td>Login Page</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>(1-1)</td>
+                    <td>ACTION</td>
+                    <td>Login Button</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>(1-2)</td>
+                    <td>ACTION</td>
+                    <td>Sign Up Button</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>(1-1--1)</td>
+                    <td>OUTCOME</td>
+                    <td>Login Success</td>
+                    <td>(2) Home Page</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>(1-1--2)</td>
+                    <td>OUTCOME</td>
+                    <td>Login Error</td>
+                    <td>stays on (1)</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>(1-2--1)</td>
+                    <td>OUTCOME</td>
+                    <td>Sign Up Success</td>
+                    <td>(2) Home Page</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>(1-2--2)</td>
+                    <td>OUTCOME</td>
+                    <td>Sign Up Error</td>
+                    <td>stays on (1)</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>(2)</td>
+                    <td>PAGE</td>
+                    <td>Home Page</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>(2-1)</td>
+                    <td>ACTION</td>
+                    <td>Invest Button</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>(2-2)</td>
+                    <td>ACTION</td>
+                    <td>Logout Button</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td>(2-1--1)</td>
+                    <td>OUTCOME</td>
+                    <td>Investment Success</td>
+                    <td>stays on (2)</td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td>(2-1--2)</td>
+                    <td>OUTCOME</td>
+                    <td>Insufficient Funds</td>
+                    <td>stays on (2)</td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td>(2-2--1)</td>
+                    <td>OUTCOME</td>
+                    <td>Logout Success</td>
+                    <td>(1) Login Page</td>
+                </tr>
+            </table>
+
+            <div class="highlight">
+                <strong>Key Observations:</strong><br>
+                • Both (1-1--1) and (1-2--1) lead to (2) - multiple paths converge<br>
+                • (2) is only mapped once even though reached from two paths<br>
+                • (2-2--1) loops back to (1) - circular navigation allowed<br>
+                • "stays on (X)" means UI feedback without page change
+            </div>
+
+            <h3>Code Implementation Example</h3>
+            <div class="code-block">
+&lt;!-- BLOCK (2-1) Invest Button --&gt;
+&lt;div class="block-2-1" id="investBtn"&gt;
+    &lt;button onclick="handleInvest()"&gt;Invest Now&lt;/button&gt;
+&lt;/div&gt;
+&lt;!-- END BLOCK (2-1) --&gt;
+
+&lt;script&gt;
+// BLOCK (2-1) Invest Button Logic
+function handleInvest() {
+    if (wallet &gt;= price) {
+        // OUTCOME (2-1--1) Success
+        invest();
+        showSuccess();
+    } else {
+        // OUTCOME (2-1--2) Insufficient Funds
+        showError();
+    }
+}
+&lt;/script&gt;
+            </div>
+        </div>
+
+        <!-- PROMPT TAB -->
+        <div id="prompt" class="tab-content">
+            <h2>Master Prompt for AI Assistant</h2>
+            <p>Copy this prompt and paste it to your AI assistant along with your current tree to continue mapping.</p>
+
+            <div class="flex-buttons">
+                <button class="download-btn" onclick="downloadPrompt()">📥 Download as .txt</button>
+                <button class="download-btn" onclick="copyPrompt()">📋 Copy to Clipboard</button>
+            </div>
+
+            <textarea id="masterPrompt" readonly>
+# MASTER PROMPT FOR DECISION TREE MAPPING SYSTEM
+
+## OVERVIEW
+You are helping build a complete decision tree for a web platform called "CreatorInvest". This tree maps every page, button, user action, and system outcome to ensure nothing is missed during development.
+
+## TREE TYPE
+This is a **HYBRID TREE**:
+- **PAGES** = nodes that display elements/buttons (no conditions)
+- **ACTIONS** = user clicks buttons/links (user choice)
+- **OUTCOMES** = conditional results after user actions (system decides based on logic)
+
+## RANKING NOTATION
+
+### Symbols:
+- `-` (single dash) = **user choice** (user clicks a button)
+- `--` (double dash) = **system outcome** (conditional result from system logic)
+
+### Example:
+```
+(1) = Login Page
+(1-3) = User clicked button 3 on page (1)
+(1-3--2) = System returned outcome 2 from that click
+(1-3--2-5) = User clicked button 5 on the resulting page
+(1-3--2-5--1) = System outcome 1 from that click
+```
+
+## NODE TYPES
+
+### PAGE
+- Displays content and interactive elements
+- No conditional logic
+- Example: Login Page, Home Page, About Page
+
+### ACTION
+- User clicks a button or link
+- Represents user choice
+- Example: Click "Login Button", Click "Invest Now"
+
+### OUTCOME
+- System determines result based on conditions
+- Not controlled by user
+- Examples: 
+  - Success → navigate to new page
+  - Error → stay on current page
+  - Different states → different pages
+
+## PRIORITY ORDERING
+
+### Parameters:
+- `card(x)` = number of rank nodes in path x
+  - Example: `card(1-3--2-5) = 4`
+- `x.i` = the i-th rank node in path x
+  - Example: if `x = (1-3--2-5)`, then `x.1=1, x.2=3, x.3=2, x.4=5`
+- `hP` = higher priority (traversed first)
+- `lP` = lower priority (traversed later)
+
+### Priority Rules (applied in order):
+1. **Shorter paths first:** If `card(x) < card(y)` → `x hP y`
+2. **If same length, compare first rank node:** If `x.1 < y.1` → `x hP y`
+3. **If tied, compare next node:** If `x.2 < y.2` → `x hP y`
+4. **Continue comparing rank nodes sequentially until difference found**
+
+### Result: BREADTH-FIRST TRAVERSAL
+- All nodes with `card=1`, then `card=2`, then `card=3`, etc.
+- Within same `card()`, ordered by rank nodes left to right
+
+## TREE TABLE FORMAT
+
+Use this exact format:
+```
+PRIORITY | RANKING    | TYPE    | DESCRIPTION              | LEADS TO
+---------|------------|---------|--------------------------|------------------
+1        | (1)        | PAGE    | Login Page               | -
+2        | (1-1)      | ACTION  | Login Button             | -
+3        | (1-2)      | ACTION  | Sign Up Button           | -
+4        | (1-3)      | ACTION  | About Link               | -
+5        | (1-1--1)   | OUTCOME | Login Success            | (2) Home Page
+6        | (1-1--2)   | OUTCOME | Login Wrong Password     | stays on (1)
+7        | (1-1--3)   | OUTCOME | Login User Not Found     | stays on (1)
+8        | (1-2--1)   | OUTCOME | Sign Up Success          | (2) Home Page
+9        | (1-2--2)   | OUTCOME | Sign Up Username Taken   | stays on (1)
+10       | (1-3--1)   | OUTCOME | Direct Navigation        | (3) About Page
+```
+
+### Column Definitions:
+- **PRIORITY**: Sequential number showing traversal order
+- **RANKING**: Node identifier using the (x-y--z) notation
+- **TYPE**: One of: PAGE, ACTION, OUTCOME
+- **DESCRIPTION**: Human-readable name
+- **LEADS TO**: 
+  - For PAGES: `-` (pages don't lead anywhere, they contain elements)
+  - For ACTIONS: `-` (actions trigger outcomes)
+  - For OUTCOMES: Either a new page `(X) Page Name` or `stays on (Y)`
+
+## MULTIPLE PATHS TO SAME PAGE
+
+Different rankings can lead to the same destination page:
+```
+(1-1--1) Login Success     → leads to (2) Home Page
+(1-2--1) Sign Up Success   → leads to (2) Home Page
+```
+
+Both paths arrive at the same `(2) Home Page`, but via different user journeys. This is normal and expected.
+
+When a page is reached via multiple paths, we only map its buttons ONCE. Reference the first occurrence.
+
+## MAPPING PROCESS
+
+### Question Format Template:
+```
+Present Ranking: (X-Y-Z)
+Description: [Name of element/page]
+Type: [PAGE / ACTION / OUTCOME]
+Question: [Appropriate question based on type]
+```
+
+### For PAGE nodes:
+```
+Present Ranking: (1)
+Description: Login Page
+Type: PAGE
+Question: What are the buttons/interactive elements on this page?
+```
+
+**Response expected:** User lists all clickable elements
+
+**Your action:** Rank them sequentially:
+```
+(1-1) Login Button
+(1-2) Sign Up Button
+(1-3) About Link
+...
+```
+
+### For ACTION nodes:
+```
+Present Ranking: (1-1)
+Description: Login Button
+Type: ACTION
+Question: What are the possible system outcomes after clicking this button?
+```
+
+**Response expected:** User lists all conditional outcomes
+
+**Your action:** Rank them sequentially:
+```
+(1-1--1) Success → leads to ???
+(1-1--2) Wrong password → stays on (1)
+(1-1--3) User not found → stays on (1)
+...
+```
+
+### For OUTCOME nodes:
+If outcome leads to a new PAGE, that page becomes the next node to map.
+```
+Present Ranking: (1-1--1)
+Description: Login Success
+Type: OUTCOME
+Leads To: (2) Home Page
+
+[Next, you would map (2) Home Page as a PAGE node]
+```
+
+## CODE IMPLEMENTATION
+
+Each node should be tagged in the actual code for easy debugging:
+
+### HTML:
+```html
+<!-- BLOCK (1-2--1-3) Profile Button -->
+<div class="block-1-2-1-3" id="profileBtn">
+    <button>My Profile</button>
+</div>
+<!-- END BLOCK (1-2-1-3) -->
+```
+
+### CSS:
+```css
+/* BLOCK (1-2--1-3) Profile Button Styles */
+.block-1-2-1-3 {
+    background-color: #4a7c2c;
+    padding: 10px;
+}
+```
+
+### JavaScript:
+```javascript
+// BLOCK (1-2--1-3) Profile Button Logic
+function handleProfileClick() {
+    console.log('Profile clicked');
+    // logic here
+}
+```
+
+**Benefit:** When debugging, user says "Fix block (1-2--1-3)" and developer uses Ctrl+F to instantly locate code.
+
+## YOUR ROLE
+
+When user provides this prompt and the current tree:
+
+1. **Read the existing tree** to understand what's already mapped
+2. **Identify the next unmapped node** in priority order
+3. **Determine node type** (PAGE, ACTION, or OUTCOME)
+4. **Ask the appropriate question**:
+   - PAGE → "What buttons/elements are on this page?"
+   - ACTION → "What are the possible outcomes?"
+   - OUTCOME that leads to new page → Map that new page next
+5. **Rank the user's responses** using proper notation
+6. **Update the tree table** with new entries
+7. **Continue systematically** until entire tree is complete
+
+## CURRENT TREE STATUS
+```
+PRIORITY | RANKING    | TYPE    | DESCRIPTION           | LEADS TO
+---------|------------|---------|-----------------------|------------------
+[User will paste the current tree here when starting a session]
+```
+            </textarea>
+
+            <div id="promptCopyStatus" class="status-message">✅ Copied to clipboard!</div>
+        </div>
+
+        <!-- EDITOR TAB -->
+        <div id="editor" class="tab-content">
+            <h2>Tree Editor & Storage</h2>
+            <p>Edit your tree here. It saves automatically to your browser's local storage.</p>
+
+            <div class="flex-buttons">
+                <button class="download-btn" onclick="downloadTree()">📥 Download Tree</button>
+                <label for="fileUpload" class="upload-btn">📤 Upload Tree</label>
+                <input type="file" id="fileUpload" class="file-input" accept=".txt" onchange="uploadTree(event)">
+                <button class="download-btn" onclick="clearTree()" style="background: #dc3545;">🗑️ Clear Tree</button>
+            </div>
+
+            <div id="treeStatus" class="status-message">✅ Tree saved!</div>
+
+            <h3>Your Current Tree:</h3>
+            <textarea id="treeEditor" placeholder="Paste your tree here in table format...
+
+PRIORITY | RANKING    | TYPE    | DESCRIPTION           | LEADS TO
+---------|------------|---------|-----------------------|------------------
+1        | (1)        | PAGE    | Login Page            | -
+2        | (1-1)      | ACTION  | Login Button          | -
+...">
+            </textarea>
+
+            <div style="margin-top: 20px;">
+                <button class="download-btn" onclick="saveTree()">💾 Save Tree</button>
+                <button class="download-btn" onclick="loadTree()" style="background: #17a2b8;">🔄 Load Saved Tree</button>
+            </div>
+
+            <div class="highlight" style="margin-top: 30px;">
+                <strong>💡 Pro Tip:</strong> Your tree is automatically saved to your browser every time you make changes. You can also download it as a .txt file for backup or sharing with team members.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // TAB SWITCHING
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Highlight active button
+            event.target.classList.add('active');
+        }
+
+        // PROMPT FUNCTIONS
+        function downloadPrompt() {
+            const text = document.getElementById('masterPrompt').value;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'decision-tree-master-prompt.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function copyPrompt() {
+            const text = document.getElementById('masterPrompt');
+            text.select();
+            document.execCommand('copy');
+            
+            const status = document.getElementById('promptCopyStatus');
+            status.classList.add('show');
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 3000);
+        }
+
+        // TREE EDITOR FUNCTIONS
+        function saveTree() {
+            const tree = document.getElementById('treeEditor').value;
+            localStorage.setItem('decisionTree', tree);
+            
+            const status = document.getElementById('treeStatus');
+            status.textContent = '✅ Tree saved successfully!';
+            status.classList.add('show');
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 3000);
+        }
+
+        function loadTree() {
+            const savedTree = localStorage.getItem('decisionTree');
+            if (savedTree) {
+                document.getElementById('treeEditor').value = savedTree;
+                
+                const status = document.getElementById('treeStatus');
+                status.textContent = '✅ Tree loaded from storage!';
+                status.classList.add('show');
+                setTimeout(() => {
+                    status.classList.remove('show');
+                }, 3000);
+            } else {
+                alert('No saved tree found in local storage.');
+            }
+        }
+
+        function downloadTree() {
+            const tree = document.getElementById('treeEditor').value;
+            if (!tree.trim()) {
+                alert('Tree is empty! Nothing to download.');
+                return;
+            }
+            
+            const blob = new Blob([tree], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'decision-tree-' + new Date().toISOString().split('T')[0] + '.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function uploadTree(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('treeEditor').value = e.target.result;
+                saveTree(); // Auto-save to localStorage
+                
+                const status = document.getElementById('treeStatus');
+                status.textContent = '✅ Tree uploaded and saved!';
+                status.classList.add('show');
+                setTimeout(() => {
+                    status.classList.remove('show');
+                }, 3000);
+            };
+            reader.readAsText(file);
+        }
+
+        function clearTree() {
+            if (confirm('Are you sure you want to clear the tree? This will delete it from local storage.')) {
+                document.getElementById('treeEditor').value = '';
+                localStorage.removeItem('decisionTree');
+                
+                const status = document.getElementById('treeStatus');
+                status.textContent = '🗑️ Tree cleared!';
+                status.style.background = '#f8d7da';
+                status.style.color = '#721c24';
+                status.style.borderColor = '#f5c6cb';
+                status.classList.add('show');
+                setTimeout(() => {
+                    status.classList.remove('show');
+                    status.style.background = '#d4edda';
+                    status.style.color = '#155724';
+                    status.style.borderColor = '#c3e6cb';
+                }, 3000);
+            }
+        }
+
+        // AUTO-SAVE ON EDIT
+        document.getElementById('treeEditor').addEventListener('input', function() {
+            // Debounced auto-save
+            clearTimeout(window.autoSaveTimeout);
+            window.autoSaveTimeout = setTimeout(() => {
+                saveTree();
+            }, 2000);
+        });
+
+        // LOAD TREE ON PAGE LOAD
+        window.addEventListener('load', function() {
+            const savedTree = localStorage.getItem('decisionTree');
+            if (savedTree) {
+                document.getElementById('treeEditor').value = savedTree;
+            }
+        });
+    </script>
+</body>
+</html>
